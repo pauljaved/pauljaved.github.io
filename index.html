@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Before publishing:
+  1. Upload these files next to index.html, in the same folder:
+       ued-oxazole-isoxazole.png, trpes-oxazole-isoxazole.png, copper-nanocluster-biradical.png,
+       au6-frontier-orbitals.png, au6-absorption-spectrum.png, stddft-gradient-validation.png,
+       mace-melt-quench-igo.mp4, mace-melt-quench-igo.jpg
+  2. Optional: put your CV in this repository as cv.pdf and un-comment the CV link in the hero.
+-->
+<title>Paul Javed | Theoretical chemistry</title>
+<meta name="description" content="Paul Javed is a PhD candidate in theoretical chemistry at Kansas State University. He implements excited-state electronic-structure methods and simulates ultrafast experiments on molecules and metal nanoclusters.">
+<meta property="og:title" content="Paul Javed | Theoretical chemistry">
+<meta property="og:description" content="Excited-state methods in CP2K, nonadiabatic dynamics compared with ultrafast experiments, and the electronic structure of metal nanoclusters.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F3864'/%3E%3Cpath d='M4 8 Q10 16 16 18 Q20 13 23 4' fill='none' stroke='%2356B4E9' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M4 24 Q10 29 16 18 Q23 22 28 21.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='18' r='3' fill='%23E69F00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.1/wght.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/stix-two-text@5.3.1/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.3.1/wght.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.3.1/wght-italic.css">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #F6F7FA;
+  --ink: #131C33;
+  --navy: #1F3864;
+  --blue: #0072B2;
+  --blue-text: #0072B2;
+  --accent: #D55E00;
+  --muted: #566079;
+  --rule: #D8DDE7;
+  --serif: "STIX Two Text Variable", "STIX Two Text", Charter, "Iowan Old Style", "Times New Roman", serif;
+  --sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0F1626;
+    --ink: #E6EAF4;
+    --navy: #B4C8F7;
+    --blue: #3A93D6;
+    --blue-text: #8CCBF7;
+    --accent: #D98400;
+    --muted: #9CA7BF;
+    --rule: #2B3651;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.62 var(--serif);
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--navy); text-decoration-thickness: .06em; text-underline-offset: .18em; }
+a:hover { color: var(--blue-text); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+sub, sup { line-height: 0; font-size: .72em; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+.wrap { max-width: 70rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10; font: 500 .95rem var(--sans); }
+.skip:focus { left: 0; }
+
+/* Top bar */
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.topbar-in { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; }
+.brand { display: none; font: 600 1.15rem/1.2 var(--serif); color: var(--ink); text-decoration: none; transition: opacity .2s, visibility .2s; }
+.at-top .brand { opacity: 0; visibility: hidden; }
+.nav { display: flex; gap: 1.5rem; overflow-x: auto; font: 500 .94rem/1.3 var(--sans); scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--muted); text-decoration: none; padding-block: .85rem; white-space: nowrap; }
+.nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { display: grid; gap: 2.5rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2.75rem, 6vw, 4.75rem); }
+.hero h1 { font: 400 clamp(3.2rem, 11vw, 5.75rem)/.95 var(--serif); letter-spacing: -.022em; margin-bottom: 1.1rem; }
+.role { font: 500 1rem/1.5 var(--sans); color: var(--muted); max-width: 33rem; margin-bottom: 1.5rem; }
+.lead { font-size: clamp(1.22rem, 2.2vw, 1.42rem); line-height: 1.45; max-width: 35rem; margin-bottom: 1.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font: 500 .97rem/1.4 var(--sans); }
+.links a { display: inline-block; padding-block: .3rem; }
+
+.pes svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pes canvas { display: block; width: 100%; aspect-ratio: 8 / 7; touch-action: pan-y; cursor: grab; }
+.pes canvas.is-turning { cursor: grabbing; }
+.replay { font: 500 .87rem/1.5 var(--sans); color: var(--navy); background: none; border: 0; padding: .35rem 0; margin-top: .5rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.replay:hover { color: var(--blue-text); }
+.pes-axis { stroke: var(--rule); stroke-width: 1.5; }
+/* Flat fallback shown only without JavaScript; the bands schematic shares some of these.
+   Colours: ground state in ink, excited state in blue, the path in orange.
+   The blue and orange pair stays distinct under protan, deutan and tritan vision,
+   and every curve is also labelled, so nothing relies on colour alone. */
+.pes-s0 { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.pes-s1 { fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; }
+.pes-pump { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 5 6; }
+.pes-pump-head { fill: var(--muted); }
+.pes-trail { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+.pes-dot { fill: var(--accent); stroke: var(--paper); stroke-width: 2.5; }
+.pes-start { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.pes-lab { font: 500 20px var(--sans); fill: var(--muted); }
+.pes-state { font: 600 21px var(--sans); fill: var(--ink); }
+.pes-hv { font: italic 400 23px var(--serif); fill: var(--ink); }
+
+/* Section bands */
+.band { display: grid; gap: 1.5rem 3rem; border-top: 1px solid var(--rule); padding-block: clamp(2.5rem, 6vw, 4.5rem); scroll-margin-top: 3.25rem; }
+.band-title { font: 600 1.9rem/1.1 var(--serif); letter-spacing: -.01em; }
+.band-body { min-width: 0; }
+
+/* Projects */
+.theme + .theme { margin-top: 3.25rem; }
+.theme-title { font: italic 400 1.5rem/1.25 var(--serif); color: var(--navy); margin-bottom: .4rem; }
+.theme-intro { font: 400 .97rem/1.55 var(--sans); color: var(--muted); margin-bottom: 1.5rem; max-width: 38rem; }
+.theme-title + .project { margin-top: 1.1rem; }
+.project { border-top: 1px solid var(--rule); padding-block: 1.15rem 1.3rem; }
+.project-title { font: 700 1.13rem/1.3 var(--serif); margin-bottom: .35rem; }
+.project p { max-width: 41rem; }
+.abstract { margin-top: .95rem; max-width: 41rem; }
+.abstract a { display: block; border-radius: 6px; }
+.abstract a + a { margin-top: .6rem; }
+.abstract img, .abstract video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.abstract img { padding: .5rem; }
+.abstract video { aspect-ratio: 16 / 9; }
+.abstract svg { display: block; width: 100%; height: auto; overflow: visible; }
+.abstract-diagram { max-width: 33rem; }
+.abstract-compact { max-width: 35rem; }
+/* Photoelectron-bands schematic: electronic states in blue, vibrational levels in orange, spectrum in ink. */
+.bands-tint { fill: var(--rule); opacity: .45; }
+.bands-fc { fill: var(--muted); opacity: .14; }
+.bands-curve { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; }
+.bands-level { stroke: var(--accent); stroke-width: 1.6; }
+.bands-key-level { stroke-width: 2.4; }
+.bands-density { fill: var(--accent); fill-opacity: .25; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
+.bands-stick { stroke: var(--accent); stroke-width: 3; }
+.bands-env { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.bands-env-fill { fill: var(--ink); opacity: .07; }
+.bands-name { font: italic 400 25px var(--serif); fill: var(--ink); }
+.bands-tilde { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.facts { display: grid; gap: .25rem; margin-top: .75rem; font: 400 .89rem/1.5 var(--sans); color: var(--muted); }
+.facts div { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); gap: .75rem; }
+.facts dt { font-weight: 600; color: var(--ink); }
+
+/* Shared sub-headings */
+.sub { font: 600 .97rem/1.4 var(--sans); margin-bottom: .2rem; display: flex; align-items: center; gap: .55rem; }
+.group + .group { margin-top: 2.5rem; }
+.mark { flex: none; width: .72rem; height: .72rem; border-radius: 50%; border: 2px solid var(--accent); }
+.mark-done { background: var(--accent); }
+.mark-review { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.mark-draft { border-style: dotted; }
+
+/* Publications */
+.pub { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); border-top: 1px solid var(--rule); padding-block: 1rem 1.1rem; margin-top: .6rem; scroll-margin-top: 4rem; }
+.pub + .pub { margin-top: 0; }
+.pub-n { font: 500 .92rem/1.95 var(--sans); color: var(--muted); }
+.pub-title { display: block; font-weight: 600; line-height: 1.4; }
+.pub-authors { display: block; font-size: .95em; color: var(--muted); margin-top: .3rem; }
+.pub-authors b { color: var(--ink); font-weight: 700; }
+.pub-venue { display: block; font: 400 .92rem/1.5 var(--sans); margin-top: .35rem; }
+.pub-note { font: 400 .87rem/1.5 var(--sans); color: var(--muted); margin: .2rem 0 0 2.1rem; }
+
+/* Presentations */
+.talk { border-top: 1px solid var(--rule); padding-block: .8rem .9rem; margin-top: .6rem; }
+.talk + .talk { margin-top: 0; }
+.talk-title { display: block; line-height: 1.4; }
+.talk-venue { display: block; font: 400 .9rem/1.5 var(--sans); color: var(--muted); margin-top: .2rem; }
+
+/* Background */
+.cv-grid { display: grid; gap: 2.25rem 2.5rem; }
+.cv-item { border-top: 1px solid var(--rule); padding-block: .75rem .8rem; margin-top: .6rem; }
+.cv-item + .cv-item { margin-top: 0; }
+.cv-item strong { display: block; font-weight: 600; line-height: 1.35; }
+.cv-item span { display: block; font: 400 .9rem/1.5 var(--sans); color: var(--muted); margin-top: .15rem; }
+.skills { display: grid; margin-top: .6rem; }
+.skills div { display: grid; gap: .1rem 1.25rem; border-top: 1px solid var(--rule); padding-block: .75rem .8rem; }
+.skills dt { font: 600 .92rem/1.6 var(--sans); }
+.skills dd { font: 400 .95rem/1.55 var(--sans); color: var(--muted); }
+
+/* Contact and footer */
+.contact p { max-width: 36rem; }
+.contact .links { margin-top: 1.2rem; }
+.foot { border-top: 1px solid var(--rule); padding-block: 1.6rem 2.5rem; font: 400 .87rem/1.5 var(--sans); color: var(--muted); }
+
+@media (min-width: 40rem) {
+  .cv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-wide { grid-column: 1 / -1; }
+  .skills div { grid-template-columns: 11.5rem minmax(0, 1fr); }
+}
+@media (min-width: 48rem) {
+  body { font-size: 1.125rem; }
+  .brand { display: block; }
+  .nav { overflow: visible; }
+  .nav a { padding-block: .8rem; }
+}
+@media (min-width: 62rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); gap: 4rem; }
+  .band { grid-template-columns: 12.5rem minmax(0, 44rem); }
+  .band-title { position: sticky; top: 4.75rem; align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .brand { transition: none; }
+}
+@media print {
+  .topbar, .replay, .skip { display: none; }
+  .band { break-inside: auto; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Paul Javed",
+  "jobTitle": "PhD candidate in theoretical chemistry",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Kansas State University" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lahore University of Management Sciences" },
+  "email": "mailto:pjaved@ksu.edu",
+  "sameAs": [
+    "https://linkedin.com/in/paul-javed",
+    "https://scholar.google.com/citations?hl=en&user=SNogHKIAAAAJ"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">Paul Javed</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#presentations">Presentations</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="hero" id="top">
+    <div>
+      <h1>Paul Javed</h1>
+      <p class="role">PhD candidate in theoretical chemistry at Kansas State University, working with Prof.&nbsp;Christine&nbsp;M.&nbsp;Aikens.</p>
+      <p class="lead">I implement excited-state electronic-structure methods, and use nonadiabatic dynamics simulations to explain what ultrafast experiments measure. My research answers questions that range from ring-opening and fragmentation dynamics in small heterocycles, where I simulate the electron diffraction and photoelectron signals directly, to electron relaxation in gold and silver nanoclusters.</p>
+      <ul class="links">
+        <li><a href="mailto:pjaved@ksu.edu">pjaved@ksu.edu</a></li>
+        <li><a href="https://scholar.google.com/citations?hl=en&amp;user=SNogHKIAAAAJ">Google Scholar</a></li>
+        <li><a href="https://linkedin.com/in/paul-javed">LinkedIn</a></li>
+        <!-- <li><a href="cv.pdf">CV (PDF)</a></li> -->
+      </ul>
+    </div>
+
+    <figure class="pes" id="pes">
+      <canvas id="pes-canvas" role="img" aria-label="Three-dimensional schematic of two potential energy surfaces that meet at a conical intersection. Light lifts the system from the ground-state surface to the excited-state surface. It slides down that surface to the intersection, crosses to the ground state there, and settles in a second well. The animation repeats."></canvas>
+      <button class="replay" id="pes-toggle" type="button" hidden>Pause animation</button>
+      <noscript>
+      <svg viewBox="28 12 552 356" role="img" aria-labelledby="pes-t pes-d">
+        <title id="pes-t">Schematic potential energy curves for excited-state relaxation</title>
+        <desc id="pes-d">Light lifts a molecule from the ground state to an excited state. It slides downhill to a conical intersection, where the two curves meet, and continues on the ground state to a second minimum.</desc>
+
+        <line class="pes-axis" x1="60" y1="330" x2="560" y2="330"/>
+        <line class="pes-axis" x1="60" y1="30" x2="60" y2="330"/>
+        <text class="pes-lab" transform="translate(47 180) rotate(-90)" text-anchor="middle">energy</text>
+        <text class="pes-lab" x="310" y="357" text-anchor="middle">nuclear coordinate</text>
+
+        <path class="pes-s0" d="M60,284.2 Q187.9,363.2 315.8,217.6 Q437.9,271.3 560,265.2"/>
+        <path class="pes-s1" d="M60,39.5 Q187.9,161.4 315.8,217.6 Q375.7,149.5 435.5,32.2"/>
+
+        <text class="pes-lab pes-state" x="100" y="54">S<tspan dy="6" font-size="15">1</tspan></text>
+        <text class="pes-lab pes-state" x="72" y="266">S<tspan dy="6" font-size="15">0</tspan></text>
+
+        <path class="pes-pump" id="pes-pump" d="M150,312 L150,117.1"/>
+        <polygon class="pes-pump-head" points="150,119 144.2,133.5 155.8,133.5"/>
+        <text class="pes-hv" x="162" y="214">hν</text>
+
+        <path class="pes-trail" id="pes-trail" d="M150,117.1 Q342.5,265.8 535,265.8"/>
+        <circle class="pes-start" cx="150" cy="312" r="6"/>
+        <circle class="pes-dot" id="pes-dot" cx="535" cy="265.8" r="8"/>
+      </svg>
+      </noscript>
+    </figure>
+  </section>
+
+  <!-- ======================= Projects ======================= -->
+  <section class="band" id="projects" aria-labelledby="h-projects">
+    <h2 class="band-title" id="h-projects">Projects</h2>
+    <div class="band-body">
+
+      <section class="theme">
+        <h3 class="theme-title">Excited-state methods in CP2K</h3>
+        <p class="theme-intro">Method development inside CP2K, a large open-source community code.</p>
+
+        <article class="project">
+          <h4 class="project-title">Simplified TD-DFT with Davidson-type eigensolvers</h4>
+          <p>I implemented simplified time-dependent DFT (sTD-DFT) in CP2K with matrix-free, iterative Davidson-type eigensolvers. I have used it to compute optical spectra of thiolate-protected gold nanoclusters efficiently, and to study collective excitation and ultrafast relaxation in the tetrahedral Ag<sub>20</sub> cluster.</p>
+          <dl class="facts">
+            <div><dt>Paper</dt><dd>In preparation, <a href="#pub-3">publication 3</a></dd></div>
+            <div><dt>Presented</dt><dd>ACS Midwest Regional Meeting 2026</dd></div>
+          </dl>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Analytical excited-state gradients for sTD-DFT</h4>
+          <p>I derived and implemented analytical excited-state energy gradients for sTD-DFT in CP2K and verified them against finite differences. They make excited-state geometry optimization possible. The first application is the photoluminescence of thiolate-protected gold nanorods.</p>
+          <figure class="abstract abstract-compact">
+            <a href="stddft-gradient-validation.png"><img src="stddft-gradient-validation.png" width="1635" height="2019" loading="lazy" decoding="async" alt="Checks of the analytical excited-state gradients against numerical ones. (a) Analytic against numerical gradients for H2CO, C2H4, pyridine, H2O and Ag4 with the PBE and PBE0 functionals; the points fall on the diagonal. (b) Absolute differences against gradient magnitude, most of them below 10 to the minus 5 Ha/bohr. (c, d) Largest difference for the S1, S2 and S3 states of H2O with PBE and PBE0, at 400 Ry and 600 Ry and with steps h and h/2. (e, f) Differences for each coordinate of H2O in the S1 state."></a>
+          </figure>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Many-body electron relaxation in [Au<sub>25</sub>(SH)<sub>18</sub>]<sup>&minus;</sup></h4>
+          <p>Using the new sTD-DFT implementation in CP2K together with Libra, I benchmarked nonadiabatic electron relaxation in [Au<sub>25</sub>(SH)<sub>18</sub>]<sup>&minus;</sup> with many-body excited states against the single-particle picture.</p>
+          <dl class="facts">
+            <div><dt>Methods</dt><dd>sTD-DFT in CP2K, nonadiabatic molecular dynamics with Libra</dd></div>
+            <div><dt>Paper</dt><dd>In preparation, <a href="#pub-5">publication 5</a></dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="theme">
+        <h3 class="theme-title">Ultrafast dynamics, compared directly with experiment</h3>
+        <p class="theme-intro">Simulations of the signals that ultrafast experiments record, so that theory and measurement can be compared like for like.</p>
+
+        <article class="project">
+          <h4 class="project-title">Ring-opening of oxazole and isoxazole, followed by ultrafast electron diffraction</h4>
+          <p>I modeled the ultrafast ring-opening photodynamics of isoxazole and oxazole with multiconfigurational surface-hopping dynamics, then simulated the ultrafast electron diffraction (UED) signals for direct comparison with experiment. The study shows how the position of the heteroatom controls the dynamics.</p>
+          <figure class="abstract">
+            <a href="ued-oxazole-isoxazole.png"><img src="ued-oxazole-isoxazole.png" width="1653" height="880" loading="lazy" decoding="async" alt="Ultrafast electron diffraction difference signals for isoxazole and oxazole. Left: maps against momentum transfer and pump-probe delay, from experiment (top) and theory (bottom). Right: the signal against momentum transfer at delays of 0 fs, 50 fs and 1 ps."></a>
+          </figure>
+          <dl class="facts">
+            <div><dt>Methods</dt><dd>Surface hopping in SHARC, multiconfigurational electronic structure, UED signal simulation</dd></div>
+            <div><dt>Paper</dt><dd>Under revision at <i>J. Am. Chem. Soc.</i>, co-first author, <a href="#pub-2">publication 2</a>. Preprint: <a href="https://arxiv.org/abs/2609.31875">arXiv:2609.31875</a></dd></div>
+            <div><dt>Presented</dt><dd>ACS Spring 2026, KPCS 2026, MWTCC 2025, ACS Midwest Regional Meeting 2024</dd></div>
+          </dl>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Time-resolved photoelectron spectroscopy of ring-opening</h4>
+          <p>I simulated time-resolved photoelectron spectroscopy (TRPES) signals of ring-opening in five-membered aromatic heterocycles for direct comparison with few-femtosecond experiments.</p>
+          <figure class="abstract abstract-compact">
+            <a href="trpes-oxazole-isoxazole.png"><img src="trpes-oxazole-isoxazole.png" width="1294" height="1059" loading="lazy" decoding="async" alt="Time-resolved photoelectron spectra of isoxazole and oxazole, shown as maps of photoelectron energy against pump-probe delay from 0 to 100 fs. Top row: experiment. Bottom row: theory at the XMS-CASPT2 level."></a>
+          </figure>
+          <dl class="facts">
+            <div><dt>Paper</dt><dd>In preparation, <a href="#pub-4">publication 4</a></dd></div>
+          </dl>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Vibrationally resolved photoelectron spectra of five-membered heterocycles</h4>
+          <p>I simulate vibrationally resolved photoelectron spectra of five-membered heterocycles, assign the vibronic progressions in the lowest cationic states, and compute photoionization cross sections for comparison with experiment.</p>
+          <figure class="abstract abstract-diagram">
+            <svg viewBox="26 60 604 446" role="img" aria-labelledby="bands-t bands-d">
+              <title id="bands-t">Schematic of how the bands of a photoelectron spectrum are simulated</title>
+              <desc id="bands-d">Left: potential energy curves of the neutral molecule and of three states of its cation, labelled X, A and B with tildes, each with a ladder of vibrational levels. Ionization from the lowest vibrational level of the neutral reaches several vibrational levels of each cation state. Right: the resulting spectrum, drawn against the same energy axis, has one band per cation state, and each band is a progression of vibrational lines under a broadened envelope.</desc>
+              <rect class="bands-tint" x="82" y="284" width="528" height="88" rx="4"/>
+              <rect class="bands-tint" x="82" y="184" width="528" height="88" rx="4"/>
+              <rect class="bands-tint" x="82" y="84" width="528" height="88" rx="4"/>
+              <rect class="bands-fc" x="190" y="84" width="30" height="365"/>
+              <line class="pes-axis" x1="70" y1="470" x2="350" y2="470"/>
+              <line class="pes-axis" x1="70" y1="70" x2="70" y2="377"/>
+              <line class="pes-axis" x1="70" y1="389" x2="70" y2="470"/>
+              <line class="pes-axis" x1="64" y1="380" x2="76" y2="374"/>
+              <line class="pes-axis" x1="64" y1="392" x2="76" y2="386"/>
+              <line class="pes-axis" x1="412" y1="70" x2="412" y2="380"/>
+              <line class="pes-axis" x1="412" y1="380" x2="596" y2="380"/>
+              <path class="bands-curve" d="M131.1,398 Q205,518 278.9,398"/>
+              <line class="bands-level" x1="176.4" y1="449" x2="233.6" y2="449"/>
+              <line class="bands-level" x1="155.5" y1="431" x2="254.5" y2="431"/>
+              <line class="bands-level" x1="141" y1="413" x2="269" y2="413"/>
+              <path class="bands-density" d="M163,448.7 L166,448.5 L169,448.2 L172,447.7 L175,447 L178,446 L181,444.8 L184,443.4 L187,441.7 L190,439.9 L193,438.1 L196,436.5 L199,435.2 L202,434.3 L205,434 L208,434.3 L211,435.2 L214,436.5 L217,438.1 L220,439.9 L223,441.7 L226,443.4 L229,444.8 L232,446 L235,447 L238,447.7 L241,448.2 L244,448.5 L247,448.7 Z"/>
+              <path class="pes-pump" d="M205,432 L205,104"/>
+              <polygon class="pes-pump-head" points="205,92 199.2,106.5 210.8,106.5"/>
+              <path class="bands-curve" d="M140.5,289 Q218,445 295.5,289"/>
+              <line class="bands-level" x1="195.6" y1="360.5" x2="240.4" y2="360.5"/>
+              <line class="bands-level" x1="179.3" y1="347.5" x2="256.7" y2="347.5"/>
+              <line class="bands-level" x1="168" y1="334.5" x2="268" y2="334.5"/>
+              <line class="bands-level" x1="158.8" y1="321.5" x2="277.2" y2="321.5"/>
+              <line class="bands-level" x1="150.9" y1="308.5" x2="285.1" y2="308.5"/>
+              <line class="bands-level" x1="143.8" y1="295.5" x2="292.2" y2="295.5"/>
+              <path class="bands-curve" d="M154.5,189 Q232,345 309.5,189"/>
+              <line class="bands-level" x1="209.6" y1="260.5" x2="254.4" y2="260.5"/>
+              <line class="bands-level" x1="193.3" y1="247.5" x2="270.7" y2="247.5"/>
+              <line class="bands-level" x1="182" y1="234.5" x2="282" y2="234.5"/>
+              <line class="bands-level" x1="172.8" y1="221.5" x2="291.2" y2="221.5"/>
+              <line class="bands-level" x1="164.9" y1="208.5" x2="299.1" y2="208.5"/>
+              <line class="bands-level" x1="157.8" y1="195.5" x2="306.2" y2="195.5"/>
+              <path class="bands-curve" d="M146.5,89 Q224,245 301.5,89"/>
+              <line class="bands-level" x1="201.6" y1="160.5" x2="246.4" y2="160.5"/>
+              <line class="bands-level" x1="185.3" y1="147.5" x2="262.7" y2="147.5"/>
+              <line class="bands-level" x1="174" y1="134.5" x2="274" y2="134.5"/>
+              <line class="bands-level" x1="164.8" y1="121.5" x2="283.2" y2="121.5"/>
+              <line class="bands-level" x1="156.9" y1="108.5" x2="291.1" y2="108.5"/>
+              <line class="bands-level" x1="149.8" y1="95.5" x2="298.2" y2="95.5"/>
+              <path class="bands-env-fill" d="M412,380 L412,380 L412,378 L412.2,376 L413,374 L416.1,372 L425.3,370 L446.9,368 L485,366 L533.6,364 L573.6,362 L583.8,360 L559.9,358 L520,356 L489.9,354 L482.6,352 L491.6,350 L499.6,348 L493.6,346 L474.5,344 L452.9,342 L438.6,340 L433.9,338 L434.2,336 L433.9,334 L430.3,332 L424.6,330 L419.6,328 L416.8,326 L415.9,324 L415.8,322 L415.4,320 L414.6,318 L413.6,316 L412.9,314 L412.6,312 L412.5,310 L412.5,308 L412.4,306 L412.3,304 L412.1,302 L412.1,300 L412.1,298 L412,296 L412,294 L412,292 L412,290 L412,288 L412,286 L412,284 L412,282 L412,280 L412,278 L412,276 L412.2,274 L413,272 L415.3,270 L420.6,268 L429.9,266 L441.8,264 L451.8,262 L454.8,260 L450.7,258 L445.6,256 L447.7,254 L460.2,252 L477.5,250 L488.3,248 L485,246 L471,244 L458.1,242 L456.4,240 L466.2,238 L478,236 L480.8,234 L471.1,232 L455.8,230 L445,228 L443.9,226 L449.4,224 L453.6,222 L451.1,220 L442.4,218 L433.1,216 L428.2,214 L428.2,212 L430.3,210 L430.6,208 L427.8,206 L423.3,204 L419.6,202 L418.1,200 L418.4,198 L418.8,196 L418.3,194 L416.7,192 L414.8,190 L413.3,188 L412.5,186 L412.2,184 L412,182 L412,180 L412,178 L412.1,176 L412.4,174 L413.8,172 L418.1,170 L427.9,168 L445.2,166 L467.3,164 L485.6,162 L490.6,160 L481,158 L466.2,156 L459.3,154 L466.2,152 L481,150 L490.9,148 L486.5,146 L470.4,144 L453.1,142 L444.5,140 L445.7,138 L450.6,136 L451.4,134 L445.4,132 L435.7,130 L427.8,128 L424.4,126 L424.6,124 L425.4,122 L424.4,120 L421.5,118 L418.2,116 L416,114 L415.3,112 L415.4,110 L415.3,108 L414.8,106 L413.9,104 L413.2,102 L412.8,100 L412.7,98 L412.7,96 L412.6,94 L412.5,92 L412.3,90 L412.1,88 L412.1,86 L412,84 L412,82 L412,80 L412,78 L412,76 L412,74 L412,72 L412,72 Z"/>
+              <path class="bands-env" d="M412,380 L412,378 L412.2,376 L413,374 L416.1,372 L425.3,370 L446.9,368 L485,366 L533.6,364 L573.6,362 L583.8,360 L559.9,358 L520,356 L489.9,354 L482.6,352 L491.6,350 L499.6,348 L493.6,346 L474.5,344 L452.9,342 L438.6,340 L433.9,338 L434.2,336 L433.9,334 L430.3,332 L424.6,330 L419.6,328 L416.8,326 L415.9,324 L415.8,322 L415.4,320 L414.6,318 L413.6,316 L412.9,314 L412.6,312 L412.5,310 L412.5,308 L412.4,306 L412.3,304 L412.1,302 L412.1,300 L412.1,298 L412,296 L412,294 L412,292 L412,290 L412,288 L412,286 L412,284 L412,282 L412,280 L412,278 L412,276 L412.2,274 L413,272 L415.3,270 L420.6,268 L429.9,266 L441.8,264 L451.8,262 L454.8,260 L450.7,258 L445.6,256 L447.7,254 L460.2,252 L477.5,250 L488.3,248 L485,246 L471,244 L458.1,242 L456.4,240 L466.2,238 L478,236 L480.8,234 L471.1,232 L455.8,230 L445,228 L443.9,226 L449.4,224 L453.6,222 L451.1,220 L442.4,218 L433.1,216 L428.2,214 L428.2,212 L430.3,210 L430.6,208 L427.8,206 L423.3,204 L419.6,202 L418.1,200 L418.4,198 L418.8,196 L418.3,194 L416.7,192 L414.8,190 L413.3,188 L412.5,186 L412.2,184 L412,182 L412,180 L412,178 L412.1,176 L412.4,174 L413.8,172 L418.1,170 L427.9,168 L445.2,166 L467.3,164 L485.6,162 L490.6,160 L481,158 L466.2,156 L459.3,154 L466.2,152 L481,150 L490.9,148 L486.5,146 L470.4,144 L453.1,142 L444.5,140 L445.7,138 L450.6,136 L451.4,134 L445.4,132 L435.7,130 L427.8,128 L424.4,126 L424.6,124 L425.4,122 L424.4,120 L421.5,118 L418.2,116 L416,114 L415.3,112 L415.4,110 L415.3,108 L414.8,106 L413.9,104 L413.2,102 L412.8,100 L412.7,98 L412.7,96 L412.6,94 L412.5,92 L412.3,90 L412.1,88 L412.1,86 L412,84 L412,82 L412,80 L412,78 L412,76 L412,74 L412,72"/>
+              <line class="bands-stick" x1="412" y1="360.5" x2="584" y2="360.5"/>
+              <line class="bands-stick" x1="412" y1="347.5" x2="498" y2="347.5"/>
+              <line class="bands-stick" x1="412" y1="334.5" x2="433.5" y2="334.5"/>
+              <line class="bands-stick" x1="412" y1="321.5" x2="415.6" y2="321.5"/>
+              <line class="bands-stick" x1="412" y1="260.5" x2="454.2" y2="260.5"/>
+              <line class="bands-stick" x1="412" y1="247.5" x2="487.9" y2="247.5"/>
+              <line class="bands-stick" x1="412" y1="234.5" x2="480.3" y2="234.5"/>
+              <line class="bands-stick" x1="412" y1="221.5" x2="453" y2="221.5"/>
+              <line class="bands-stick" x1="412" y1="208.5" x2="430.5" y2="208.5"/>
+              <line class="bands-stick" x1="412" y1="195.5" x2="418.6" y2="195.5"/>
+              <line class="bands-stick" x1="412" y1="160.5" x2="490.2" y2="160.5"/>
+              <line class="bands-stick" x1="412" y1="147.5" x2="490.2" y2="147.5"/>
+              <line class="bands-stick" x1="412" y1="134.5" x2="451.1" y2="134.5"/>
+              <line class="bands-stick" x1="412" y1="121.5" x2="425" y2="121.5"/>
+              <line class="bands-stick" x1="412" y1="108.5" x2="415.3" y2="108.5"/>
+              <text class="pes-lab" transform="translate(48 270) rotate(-90)" text-anchor="middle">energy</text>
+              <text class="pes-lab" x="210" y="496" text-anchor="middle">nuclear coordinate</text>
+              <text class="pes-lab" x="504" y="404" text-anchor="middle">intensity</text>
+              <text class="pes-lab pes-state" x="294" y="448">S<tspan dy="6" font-size="15">0</tspan></text>
+              <text class="pes-hv" x="152" y="392">hν</text>
+              <text class="bands-name" x="376" y="336" text-anchor="middle">X</text>
+              <path class="bands-tilde" d="M373,316 q2.5,-3.6 5,0 t5,0"/>
+              <text class="bands-name" x="376" y="236" text-anchor="middle">A</text>
+              <path class="bands-tilde" d="M373,216 q2.5,-3.6 5,0 t5,0"/>
+              <text class="bands-name" x="376" y="136" text-anchor="middle">B</text>
+              <path class="bands-tilde" d="M373,116 q2.5,-3.6 5,0 t5,0"/>
+              <line class="bands-curve" x1="414" y1="438" x2="442" y2="438"/>
+              <text class="pes-lab" x="452" y="445">electronic states</text>
+              <line class="bands-level bands-key-level" x1="414" y1="468" x2="442" y2="468"/>
+              <text class="pes-lab" x="452" y="475">vibrational levels</text>
+            </svg>
+          </figure>
+        </article>
+      </section>
+
+      <section class="theme">
+        <h3 class="theme-title">Electronic structure of metal nanoclusters</h3>
+        <p class="theme-intro">Electronic structure and optical response of atomically precise gold, silver, and copper nanoclusters, including collaborations with experimental groups.</p>
+
+        <article class="project">
+          <h4 class="project-title">Site-selective editing of Au<sub>6</sub> nanoclusters</h4>
+          <p>I provided the electronic-structure analysis for an experimental study of reversible, site-selective editing of atomically precise Au<sub>6</sub> nanoclusters through controlled oxidative addition and reductive elimination.</p>
+          <figure class="abstract">
+            <a href="au6-frontier-orbitals.png"><img src="au6-frontier-orbitals.png" width="1369" height="681" loading="lazy" decoding="async" alt="Frontier orbital energy levels of the gold cluster, from HOMO-6 to LUMO+4, with a HOMO-LUMO gap of 2.065 eV, beside isosurface plots of the LUMO to LUMO+4 and of the HOMO, HOMO-1 and HOMO-4."></a>
+            <a href="au6-absorption-spectrum.png"><img src="au6-absorption-spectrum.png" width="1396" height="642" loading="lazy" decoding="async" alt="Absorption spectrum of the Au6Cl2 cluster from 250 to 700 nm. The measured curve is compared with TDDFT spectra computed in dichloromethane with the COSMO solvent model, unshifted and shifted by +0.290 eV, each broadened by 15 nm. An inset shows the cluster's structure."></a>
+          </figure>
+          <dl class="facts">
+            <div><dt>Paper</dt><dd><i>ACS Nano</i>, 2026, <a href="#pub-1">publication 1</a></dd></div>
+          </dl>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Plasmon-mediated small-molecule activation on silver nanoclusters</h4>
+          <p>I characterized the plasmonic response and near-field enhancement of silver nanoclusters with real-time TD-DFT and transition contribution maps, working toward plasmon-mediated activation of small molecules.</p>
+          <dl class="facts">
+            <div><dt>Methods</dt><dd>Real-time TD-DFT, transition contribution maps</dd></div>
+            <div><dt>Presented</dt><dd>ACS Spring 2026, ACS Fall 2024, MWTCC 2024</dd></div>
+          </dl>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">A triplet state stabilized by crystal packing</h4>
+          <p>I showed that crystal packing stabilizes a triplet state in thiolate-protected silver nanocluster co-crystals, a case where the environment changes the electronic structure.</p>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Triplet biradical ground state in a copper nanocluster</h4>
+          <p>Spin-flip TDDFT and EPR calculations identified a triplet biradical ground state in a copper nanocluster.</p>
+          <figure class="abstract">
+            <a href="copper-nanocluster-biradical.png"><img src="copper-nanocluster-biradical.png" width="2000" height="934" loading="lazy" decoding="async" alt="Left: ball-and-stick structure of the copper nanocluster, with two regions on opposite sides of the cluster circled. Right: a three-dimensional plot of its copper, sulfur, nitrogen and carbon atoms, with the largest markers on the copper, sulfur and nitrogen atoms of those two regions."></a>
+          </figure>
+        </article>
+      </section>
+
+      <section class="theme">
+        <h3 class="theme-title">Other work</h3>
+
+        <article class="project">
+          <h4 class="project-title">Mechanistic insights into the thermal atomic layer etching of IGO and IGZO</h4>
+          <p>Thermal atomic layer etching removes material one atomic layer at a time through sequential, self-limiting surface reactions. I study how it proceeds on the oxide semiconductors indium gallium oxide (IGO) and indium gallium zinc oxide (IGZO). I build amorphous model structures by melt-quench molecular dynamics with a MACE machine-learned interatomic potential, shown here for IGO, and use them to study the etching mechanism at the atomic scale.</p>
+          <figure class="abstract">
+            <video src="mace-melt-quench-igo.mp4" poster="mace-melt-quench-igo.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Melt-quench simulation. Atoms move in a periodic cell beside a plot of temperature against time: the cell is held near 3000 K, then cooled to 300 K."></video>
+          </figure>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Machine learning for molecular properties</h4>
+          <p>Fine-tuning of the ChemBERTa model on the QM9 and PCQM4Mv2 datasets for molecular property prediction, run on K-State's high-performance computing cluster.</p>
+        </article>
+
+        <article class="project">
+          <h4 class="project-title">Undergraduate research at LUMS</h4>
+          <p>Synthetic chemistry before I moved to theory: C&ndash;H borylation, Suzuki coupling, and polymer-derived ceramics, 2019 to 2021.</p>
+        </article>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ======================= Publications ======================= -->
+  <section class="band" id="publications" aria-labelledby="h-publications">
+    <h2 class="band-title" id="h-publications">Publications</h2>
+    <div class="band-body">
+
+      <div class="group">
+        <h3 class="sub"><span class="mark mark-done" aria-hidden="true"></span>Published</h3>
+        <ol>
+          <li class="pub" id="pub-1">
+            <span class="pub-n">1</span>
+            <div>
+              <span class="pub-title">Reversible Site-Selective Editing of Atomically Precise Au<sub>6</sub> Nanoclusters through Controlled Oxidative Addition/Reductive Elimination</span>
+              <span class="pub-authors">Ariyarathna, R. W. U. N.; Ramasamy, E.; <b>Javed, P.</b>; Habarakadage, G.; Maiti, S.; Vodnala, N.; Siegler, M. A.; Aikens, C. M.; Das, A.</span>
+              <span class="pub-venue"><i>ACS Nano</i>, 2026. <a href="https://doi.org/10.1021/acsnano.6c11276">doi.org/10.1021/acsnano.6c11276</a></span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="group">
+        <h3 class="sub"><span class="mark mark-review" aria-hidden="true"></span>Under revision</h3>
+        <ol start="2">
+          <li class="pub" id="pub-2">
+            <span class="pub-n">2</span>
+            <div>
+              <span class="pub-title">Heteroatom Position Controls Ultrafast Photodynamics of Oxazole and Isoxazole</span>
+              <span class="pub-authors">Downes-Ward, B.<sup>&dagger;</sup>; <b>Javed, P.</b><sup>&dagger;</sup>; Lam, H. V. S.; Saha, S. K.; Bhattacharyya, S.; &hellip;; Kumarappan, V.; Suits, A. G.; Aikens, C. M.; Rolles, D.</span>
+              <span class="pub-venue"><i>J. Am. Chem. Soc.</i>, under revision, 2026. Preprint: <a href="https://arxiv.org/abs/2609.31875">arXiv:2609.31875</a></span>
+            </div>
+          </li>
+        </ol>
+        <p class="pub-note"><sup>&dagger;</sup> These authors contributed equally.</p>
+      </div>
+
+      <div class="group">
+        <h3 class="sub"><span class="mark mark-draft" aria-hidden="true"></span>In preparation</h3>
+        <ol start="3">
+          <li class="pub" id="pub-3">
+            <span class="pub-n">3</span>
+            <div>
+              <span class="pub-title">Simplified Time-Dependent Density Functional Theory in CP2K: Implementation and Application to Collective Excitation and Ultrafast Relaxation of the Tetrahedral Ag<sub>20</sub> Cluster</span>
+              <span class="pub-authors"><b>Javed, P.</b>; Aikens, C. M.</span>
+            </div>
+          </li>
+          <li class="pub" id="pub-4">
+            <span class="pub-n">4</span>
+            <div>
+              <span class="pub-title">Tracking Ring-Opening Dynamics in Five-Membered Aromatic Heterocycles with Few-Femtosecond Time Resolution</span>
+              <span class="pub-authors"><b>Javed, P.</b>; <i>et al.</i></span>
+            </div>
+          </li>
+          <li class="pub" id="pub-5">
+            <span class="pub-n">5</span>
+            <div>
+              <span class="pub-title">Beyond the Single-Particle Picture: Many-Body Electron Relaxation in [Au<sub>25</sub>(SH)<sub>18</sub>]<sup>&minus;</sup></span>
+              <span class="pub-authors"><b>Javed, P.</b>; Aikens, C. M.</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= Presentations ======================= -->
+  <section class="band" id="presentations" aria-labelledby="h-presentations">
+    <h2 class="band-title" id="h-presentations">Presentations</h2>
+    <div class="band-body">
+
+      <div class="group">
+        <h3 class="sub">2026</h3>
+        <ul>
+          <li class="talk"><span class="talk-title">Simplified TDDFT in CP2K: Efficient Optical Spectra of Thiolate-Protected Gold Nanoclusters</span><span class="talk-venue">ACS Midwest Regional Meeting</span></li>
+          <li class="talk"><span class="talk-title">Ultrafast Photodynamics of Isoxazole and Oxazole: Insights from Nonadiabatic Molecular Dynamics Simulations</span><span class="talk-venue">Kansas Physical Chemistry Symposium (KPCS)</span></li>
+          <li class="talk"><span class="talk-title">Theoretical Investigation of Ultrafast Ring-Opening Dynamics of Isoxazole and Oxazole Using Ab Initio Molecular Dynamics Simulations</span><span class="talk-venue">ACS Spring National Meeting</span></li>
+          <li class="talk"><span class="talk-title">Unraveling Plasmon-Mediated Small-Molecule Activation by Silver Nanoclusters Using Time-Dependent DFT</span><span class="talk-venue">ACS Spring National Meeting</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3 class="sub">2025</h3>
+        <ul>
+          <li class="talk"><span class="talk-title">Advanced Insights into Nonadiabatic Dynamics and Ring-Opening Mechanisms of Oxazole and Isoxazole</span><span class="talk-venue">55th Midwest Theoretical Chemistry Conference (MWTCC)</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3 class="sub">2024</h3>
+        <ul>
+          <li class="talk"><span class="talk-title">Simulating UED Patterns Using Nonadiabatic Dynamics in Oxazole and Isoxazole</span><span class="talk-venue">ACS Midwest Regional Meeting</span></li>
+          <li class="talk"><span class="talk-title">Small-Molecule Activation Using Noble-Metal Nanoclusters</span><span class="talk-venue">ACS Fall National Meeting</span></li>
+          <li class="talk"><span class="talk-title">Theoretical Investigation of Small-Molecule Activation on Noble-Metal Nanoclusters</span><span class="talk-venue">54th Midwest Theoretical Chemistry Conference (MWTCC)</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= Background ======================= -->
+  <section class="band" id="background" aria-labelledby="h-background">
+    <h2 class="band-title" id="h-background">Background</h2>
+    <div class="band-body cv-grid">
+
+      <div class="cv-wide">
+        <h3 class="sub">Education</h3>
+        <ul>
+          <li class="cv-item"><strong>PhD in Chemistry, Theoretical Chemistry</strong><span>Kansas State University. Advisor: Prof. Christine M. Aikens</span><span>August 2022 to May 2027 (expected)</span></li>
+          <li class="cv-item"><strong>BS in Chemistry</strong><span>Lahore University of Management Sciences (LUMS)</span><span>August 2017 to May 2021</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="sub">Honors and awards</h3>
+        <ul>
+          <li class="cv-item"><strong>Sparapany Graduate Fellowship</strong><span>Kansas State University, 2026</span></li>
+          <li class="cv-item"><strong>Graduate Research Award</strong><span>Kansas State University, 2025</span></li>
+          <li class="cv-item"><strong>Dean's Honor List</strong><span>LUMS, 2019 to 2020</span></li>
+          <li class="cv-item"><strong>Bronze Honor</strong><span>International Youth Math Challenge, 2019</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="sub">Workshops</h3>
+        <ul>
+          <li class="cv-item"><strong>Summer School for Integrated Computational Materials Education</strong><span>University of Michigan, 2024</span></li>
+          <li class="cv-item"><strong>Excited States and Nonadiabatic Dynamics CyberTraining Workshop</strong><span>University at Buffalo, 2023</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="sub">Teaching</h3>
+        <ul>
+          <li class="cv-item"><strong>Graduate Teaching Assistant, Chemistry I (CHM 210/211)</strong><span>Kansas State University, August 2022 to May 2023</span></li>
+          <li class="cv-item"><strong>Teaching Assistant, Molecular Symmetry I (CHM 221)</strong><span>LUMS, August to December 2020</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="sub">Leadership and service</h3>
+        <ul>
+          <li class="cv-item"><strong>President, Phi Lambda Upsilon chemistry honor society, Alpha Epsilon Chapter</strong><span>May 2025 to May 2026</span></li>
+          <li class="cv-item"><strong>Member, Kansas State Proud Opportunity Award Committee</strong><span>August 2023 to August 2024</span></li>
+        </ul>
+      </div>
+
+      <div class="cv-wide">
+        <h3 class="sub">Technical skills</h3>
+        <dl class="skills">
+          <div><dt>Methods</dt><dd>Multiconfigurational methods (CASSCF, XMS-CASPT2); coupled-cluster methods (CCSD, EOM-IP-CCSD); DFT and TD-DFT (linear-response, real-time, spin-flip, simplified); nonadiabatic molecular dynamics (surface hopping); simulation of UED, TRPES, and photoelectron spectra</dd></div>
+          <div><dt>Programming and HPC</dt><dd>Fortran, Python, C++ (coursework); MPI, OpenMP; Linux/Unix; HPC job scheduling</dd></div>
+          <div><dt>Software development</dt><dd>Davidson eigensolvers and analytical gradients in CP2K; git and GitHub; AI-assisted coding</dd></div>
+          <div><dt>Codes</dt><dd>GAMESS, OpenMolcas, SHARC, CP2K, Libra, ORCA, Gaussian, ADF, GPAW, VASP, NAMD</dd></div>
+          <div><dt>Analysis and visualization</dt><dd>VMD, PyMOL, Jmol, MATLAB</dd></div>
+        </dl>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= Contact ======================= -->
+  <section class="band contact" id="contact" aria-labelledby="h-contact">
+    <h2 class="band-title" id="h-contact">Contact</h2>
+    <div class="band-body">
+      <p>Email is the best way to reach me: <a href="mailto:pjaved@ksu.edu">pjaved@ksu.edu</a>. I am in the Department of Chemistry at Kansas State University in Manhattan, Kansas.</p>
+      <ul class="links">
+        <li><a href="https://scholar.google.com/citations?hl=en&amp;user=SNogHKIAAAAJ">Google Scholar</a></li>
+        <li><a href="https://linkedin.com/in/paul-javed">LinkedIn</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Paul Javed, Department of Chemistry, Kansas State University. Last updated December 2026.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canObserve = 'IntersectionObserver' in window;
+
+  // Top bar: show the name once the large one has scrolled away.
+  var name = document.querySelector('.hero h1');
+  if (canObserve && name) {
+    new IntersectionObserver(function (entries) {
+      root.classList.toggle('at-top', entries[0].isIntersecting);
+    }, { rootMargin: '-56px 0px 0px 0px' }).observe(name);
+  }
+
+  // Project videos: play while on screen, pause when scrolled away.
+  var clips = document.querySelectorAll('.abstract video');
+  if (clips.length && canObserve && !reduce) {
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var started = entry.target.play();
+          if (started && started.catch) started.catch(function () {});
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.5 });
+    Array.prototype.forEach.call(clips, function (clip) { watch.observe(clip); });
+  }
+
+  // ---------------------------------------------------------------------
+  // Hero: two potential energy surfaces meeting at a conical intersection,
+  // drawn in 3D on a canvas. The path repeats; the view sways and can be dragged.
+  // Lower surface: two displaced harmonic wells coupled linearly along the second
+  // coordinate. Upper surface: a broad, shallow basin that comes to a point at the
+  // intersection. Both are illustrations, not computed data.
+  // ---------------------------------------------------------------------
+  var canvas = document.getElementById('pes-canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var button = document.getElementById('pes-toggle');
+
+  var X1 = -1, X2 = 1, DELTA = 0.3, LAMBDA = 0.7, ZFLOOR = -0.2;
+  var XC = DELTA / 2;                      // the conical intersection sits at (XC, 0)
+  var AX = 0.46, AY = 0.42, KAPPA = 0.13, LEAN = 0.06;   // shape of the upper surface
+  var NX = 30, NY = 22, DX = 0.125, XMIN = XC - 16 * DX, XMAX = XMIN + NX * DX, YMIN = -1.15, YMAX = 1.15;
+  var TILT = 32 * Math.PI / 180, VIEW = -34 * Math.PI / 180, SWAY = 0.14;
+
+  function mean(x, y) { return 0.25 * ((x - X1) * (x - X1) + (x - X2) * (x - X2)) + 0.5 * y * y + DELTA / 2; }
+  function half(x, y) {
+    var d = 0.25 * ((x - X1) * (x - X1) - (x - X2) * (x - X2)) - DELTA / 2;
+    return Math.sqrt(d * d + LAMBDA * LAMBDA * y * y);
+  }
+  function lower(x, y) { return mean(x, y) - half(x, y); }
+  var ECI = lower(XC, 0);
+  function upper(x, y) {
+    var u = x - XC;
+    return ECI + Math.sqrt(AX * AX * u * u + AY * AY * y * y) + 0.5 * KAPPA * (u * u + y * y) - LEAN * u;
+  }
+
+  // Vertices and quads: both surfaces are sheets on the same grid, which has a
+  // vertex exactly at the intersection so the two meet at a point.
+  var verts = [], quads = [], edge = [], ZTOP = 0;
+  var LX = -0.42, LY = -0.38, LZ = 0.82;   // fixed light, for shading
+  function quad(s, a, b, c, d) {
+    var A = verts[a], B = verts[b], C = verts[c], D = verts[d];
+    var ux = C[0] - A[0], uy = C[1] - A[1], uz = C[2] - A[2];
+    var vx = D[0] - B[0], vy = D[1] - B[1], vz = D[2] - B[2];
+    var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    var len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+    if (nz < 0) len = -len;
+    var lit = Math.max(0, (nx * LX + ny * LY + nz * LZ) / len);
+    quads.push({ s: s, a: a, b: b, c: c, d: d, shade: Math.min(15, Math.round(lit * 15)) });
+  }
+  var i, j, s;
+  for (s = 0; s < 2; s++) {
+    var first = verts.length;
+    for (j = 0; j <= NY; j++) {
+      for (i = 0; i <= NX; i++) {
+        var gx = XMIN + DX * i, gy = YMIN + (YMAX - YMIN) * j / NY, gz = s ? upper(gx, gy) : lower(gx, gy);
+        verts.push([gx, gy, gz]);
+        if (s && (i === 0 || i === NX || j === 0 || j === NY)) { edge.push(verts.length - 1); ZTOP = Math.max(ZTOP, gz); }
+      }
+    }
+    for (j = 0; j < NY; j++) {
+      for (i = 0; i < NX; i++) { var g = first + j * (NX + 1) + i; quad(s, g, g + 1, g + NX + 2, g + NX + 1); }
+    }
+  }
+  var NV = verts.length;
+
+  // The path: up from the reactant well, down the upper surface into the funnel,
+  // through the intersection, and along the lower surface to the product well.
+  var STEPS = 40, path = [];
+  for (i = 0; i <= STEPS; i++) {
+    var t1 = i / STEPS, px = X1 + (XC - X1) * t1, py = 0.45 * Math.sin(Math.PI * t1) * (1 - 0.35 * t1);
+    path.push([px, py, upper(px, py)]);
+  }
+  for (i = 1; i <= STEPS; i++) {
+    var t2 = i / STEPS, qx = XC + (X2 - XC) * t2, qy = -0.4 * Math.sin(Math.PI * t2);
+    path.push([qx, qy, lower(qx, qy)]);
+  }
+  var START = [X1, 0, lower(X1, 0)], FC = [X1, 0, upper(X1, 0)];
+  var LOOP = 7400;
+
+  // Colours come from the page's CSS variables, so light and dark mode both work.
+  var col = {};
+  function rgb(name) {
+    var probe = document.createElement('span');
+    probe.style.color = 'var(' + name + ')';
+    document.body.appendChild(probe);
+    var m = getComputedStyle(probe).color.match(/[\d.]+/g);
+    document.body.removeChild(probe);
+    return [+m[0], +m[1], +m[2]];
+  }
+  function mix(p, q, f) { return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f]; }
+  function css(c, alpha) {
+    return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (alpha === undefined ? 1 : alpha) + ')';
+  }
+  function readColours() {
+    var paper = rgb('--paper'), ink = rgb('--ink'), blue = rgb('--blue');
+    var dark = paper[0] + paper[1] + paper[2] < ink[0] + ink[1] + ink[2];
+    col.paper = css(paper); col.ink = css(ink); col.muted = css(rgb('--muted'));
+    col.rule = css(rgb('--rule')); col.accent = css(rgb('--accent'));
+    col.meshLower = css(ink, dark ? 0.26 : 0.3);
+    col.meshUpper = css(blue, 0.8);
+    col.lower = []; col.upper = [];
+    for (var k = 0; k < 16; k++) {
+      var f = k / 15;
+      col.lower.push(css(mix(paper, ink, dark ? 0.1 + 0.28 * f : 0.4 - 0.33 * f)));
+      col.upper.push(css(blue, 0.12 + 0.2 * f));
+    }
+  }
+
+  // Projection.
+  var W = 0, H = 0, unit = 1, cx = 0, cy = 0, cosP = 1, sinP = 0;
+  var cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+  var sx = new Float32Array(NV), sy = new Float32Array(NV), dp = new Float32Array(NV);
+  function project(p) {
+    var xr = p[0] * cosP - p[1] * sinP, yr = p[0] * sinP + p[1] * cosP;
+    return [cx + xr * unit, cy - (p[2] * cosT + yr * sinT) * unit, yr * cosT - p[2] * sinT];
+  }
+
+  function resize() {
+    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    size = Math.max(11.5, Math.min(14.5, W / 36));
+    labelFont = '500 ' + size + 'px "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif';
+    stateFont = '600 ' + (size + 1) + 'px "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif';
+    subFont = '600 ' + (size - 3) + 'px "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif';
+    hvFont = 'italic 400 ' + (size + 3) + 'px "STIX Two Text Variable", "STIX Two Text", Georgia, serif';
+    // Fit the scene, across the sway, inside margins that leave room for the labels.
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, left = 30, right = 34, above = 24, below = 14;
+    var box = [[XMIN, YMIN, ZFLOOR], [XMAX, YMIN, ZFLOOR], [XMAX, YMAX, ZFLOOR], [XMIN, YMAX, ZFLOOR], [XMIN, YMIN, ZTOP]];
+    for (var r = 0; r < edge.length; r++) box.push(verts[edge[r]]);
+    unit = 1; cx = 0; cy = 0;
+    for (var a = -1; a <= 1; a++) {
+      cosP = Math.cos(VIEW + a * SWAY); sinP = Math.sin(VIEW + a * SWAY);
+      for (var b = 0; b < box.length; b++) {
+        var p = project(box[b]);
+        minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
+      }
+    }
+    unit = (W - left - right) / (maxX - minX);
+    cx = left - minX * unit; cy = above - minY * unit;
+    H = Math.round(above + below + (maxY - minY) * unit);   // the canvas takes the height the scene needs
+    canvas.style.height = H + 'px';
+    canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function along(u) {
+    var n = Math.min(path.length - 2, Math.floor(u)), f = u - n, p = path[n], q = path[n + 1];
+    return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f];
+  }
+  // Where the dot is, how much trail is drawn, and how visible both are, at time t in the loop.
+  function stage(t) {
+    var st = { pos: START, trail: 0, alpha: 1 };
+    if (t < 500) { st.alpha = Math.min(1, t / 350); }
+    else if (t < 1150) {
+      var k = 1 - Math.pow(1 - (t - 500) / 650, 3);
+      st.pos = [X1, 0, START[2] + (FC[2] - START[2]) * k];
+    } else if (t < 3250) { st.trail = STEPS * Math.pow((t - 1150) / 2100, 1.5); st.pos = along(st.trail); }
+    else if (t < 5050) { st.trail = STEPS + STEPS * (1 - Math.pow(1 - (t - 3250) / 1800, 2)); st.pos = along(st.trail); }
+    else { st.trail = 2 * STEPS; st.pos = path[path.length - 1]; if (t > 6600) st.alpha = Math.max(0, 1 - (t - 6600) / 700); }
+    return st;
+  }
+
+  function text(str, x, y, opts) {
+    opts = opts || {};
+    ctx.save();
+    ctx.translate(x, y);
+    if (opts.angle) ctx.rotate(opts.angle);
+    ctx.font = opts.font || labelFont;
+    ctx.textAlign = opts.align || 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = opts.colour || col.muted;
+    ctx.fillText(str, 0, 0);
+    if (opts.sub) {
+      var w = ctx.measureText(str).width;
+      ctx.font = subFont; ctx.textAlign = 'left';
+      ctx.fillText(opts.sub, (opts.align === 'left' ? w : w / 2) + 0.5, 5);
+    }
+    ctx.restore();
+  }
+  var labelFont = '', stateFont = '', subFont = '', hvFont = '', size = 13;
+
+  var order = [];
+  function draw(t, phi) {
+    cosP = Math.cos(phi); sinP = Math.sin(phi);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = 'round';
+
+    var k, p, q, item;
+    for (k = 0; k < NV; k++) { p = project(verts[k]); sx[k] = p[0]; sy[k] = p[1]; dp[k] = p[2]; }
+
+    // Base outline and axes.
+    var f0 = project([XMIN, YMIN, ZFLOOR]), f1 = project([XMAX, YMIN, ZFLOOR]);
+    var f2 = project([XMAX, YMAX, ZFLOOR]), f3 = project([XMIN, YMAX, ZFLOOR]);
+    var top = project([XMIN, YMIN, ZTOP]);
+    ctx.strokeStyle = col.rule; ctx.lineWidth = 1.4; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(f0[0], f0[1]); ctx.lineTo(f1[0], f1[1]); ctx.lineTo(f2[0], f2[1]); ctx.lineTo(f3[0], f3[1]); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(f0[0], f0[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
+
+    // Everything with depth goes into one list, drawn far to near.
+    var st = stage(t), n = 0, BIAS = 0.14;
+    function put(depth, kind, ref) {
+      item = order[n] || (order[n] = {});
+      item.depth = depth; item.kind = kind; item.ref = ref; n++;
+    }
+    for (k = 0; k < quads.length; k++) {
+      q = quads[k];
+      put((dp[q.a] + dp[q.b] + dp[q.c] + dp[q.d]) / 4, 0, q);
+    }
+    var p0 = project(START), p1 = project(FC);
+    put((p0[2] + p1[2]) / 2 - BIAS, 1, null);
+    var shown = [], last = Math.floor(st.trail);
+    for (k = 0; k <= last && k < path.length; k++) shown.push(project(path[k]));
+    var dot = project(st.pos);
+    if (st.trail > 0) shown.push(dot);
+    for (k = 0; k < shown.length - 1; k++) put((shown[k][2] + shown[k + 1][2]) / 2 - BIAS, 2, k);
+    put(dot[2] - 2 * BIAS, 3, null);
+    order.length = n;
+    order.sort(function (m, o) { return o.depth - m.depth; });
+
+    for (k = 0; k < n; k++) {
+      item = order[k];
+      if (item.kind === 0) {
+        q = item.ref;
+        ctx.beginPath(); ctx.moveTo(sx[q.a], sy[q.a]); ctx.lineTo(sx[q.b], sy[q.b]); ctx.lineTo(sx[q.c], sy[q.c]); ctx.lineTo(sx[q.d], sy[q.d]); ctx.closePath();
+        ctx.fillStyle = q.s ? col.upper[q.shade] : col.lower[q.shade]; ctx.fill();
+        ctx.strokeStyle = q.s ? col.meshUpper : col.meshLower; ctx.lineWidth = q.s ? 0.7 : 0.6; ctx.stroke();
+      } else if (item.kind === 1) {
+        ctx.strokeStyle = col.muted; ctx.fillStyle = col.muted; ctx.lineWidth = 1.6; ctx.setLineDash([4, 5]);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1] + 10); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p1[0] - 4.6, p1[1] + 11.5); ctx.lineTo(p1[0] + 4.6, p1[1] + 11.5); ctx.closePath(); ctx.fill();
+      } else if (item.kind === 2) {
+        ctx.globalAlpha = st.alpha; ctx.strokeStyle = col.accent; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(shown[item.ref][0], shown[item.ref][1]); ctx.lineTo(shown[item.ref + 1][0], shown[item.ref + 1][1]); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+      } else {
+        ctx.globalAlpha = st.alpha; ctx.fillStyle = col.accent; ctx.strokeStyle = col.paper; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(dot[0], dot[1], 6.5, 0, 6.2832); ctx.fill(); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // A faint copy of the dot on top keeps it readable through the funnel wall.
+    ctx.globalAlpha = 0.45 * st.alpha; ctx.fillStyle = col.accent;
+    ctx.beginPath(); ctx.arc(dot[0], dot[1], 6.5, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
+
+    // Labels.
+    var xAngle = Math.atan2(f1[1] - f0[1], f1[0] - f0[0]);
+    text('nuclear coordinate', (f0[0] + f1[0]) / 2 - 15 * Math.sin(xAngle), (f0[1] + f1[1]) / 2 + 15 * Math.cos(xAngle), { angle: xAngle });
+    text('energy', f0[0] - 13, (f0[1] + top[1]) / 2, { angle: -Math.PI / 2 });
+    text('hν', (p0[0] + p1[0]) / 2 - 15, (p0[1] + p1[1]) / 2, { font: hvFont, colour: col.ink });
+    var s1 = project([0.45, YMAX, upper(0.45, YMAX)]), s0 = project([XMAX, 0.3, lower(XMAX, 0.3)]);
+    text('S', s1[0] + 4, s1[1] - 14, { font: stateFont, colour: col.ink, sub: '1' });
+    text('S', s0[0] + 14, s0[1] + 2, { font: stateFont, colour: col.ink, sub: '0' });
+  }
+
+  // Playback: loop while on screen, sway the view slowly, let a drag turn it.
+  var playing = !reduce, onScreen = true, clock = reduce ? 5600 : 0, sway = 0, turn = 0, frameId = 0, before = 0;
+  function view() { return VIEW + turn + SWAY * Math.sin(sway / 2900); }
+  function render() { draw(clock % LOOP, view()); }
+  function tick(now) {
+    var step = Math.min(64, now - (before || now)); before = now;
+    clock += step; sway += step;
+    render();
+    frameId = playing && onScreen ? requestAnimationFrame(tick) : 0;
+  }
+  function run() { if (!frameId && playing && onScreen) { before = 0; frameId = requestAnimationFrame(tick); } }
+  function label() { if (button) button.textContent = playing ? 'Pause animation' : 'Play animation'; }
+
+  readColours(); resize(); render(); label();
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () { playing = !playing; label(); run(); });
+  }
+  if (canObserve) {
+    new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; run(); }, { threshold: 0.05 }).observe(canvas);
+  }
+  run();
+
+  window.addEventListener('resize', function () { resize(); render(); });
+  var scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  var recolour = function () { readColours(); render(); };
+  if (scheme.addEventListener) scheme.addEventListener('change', recolour); else if (scheme.addListener) scheme.addListener(recolour);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { resize(); render(); });
+
+  var dragX = null;
+  canvas.addEventListener('pointerdown', function (e) { dragX = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.classList.add('is-turning'); });
+  canvas.addEventListener('pointermove', function (e) {
+    if (dragX === null) return;
+    turn = Math.max(-0.7, Math.min(0.7, turn + (e.clientX - dragX) * 0.008)); dragX = e.clientX;
+    if (!frameId) render();
+  });
+  var release = function () { dragX = null; canvas.classList.remove('is-turning'); };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+})();
+</script>
+</body>
+</html>
